@@ -1,0 +1,92 @@
+
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>Login - Triathlon RP</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+    <div class="login-container">
+        <h1>Triathlon RP</h1>
+        <form id="login-form">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required />
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" name="senha" required />
+            <button type="submit">Entrar</button>
+        </form>
+        <div id="error-message" style="color:red; display:none;"></div>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const senha = document.getElementById('senha').value;
+
+            const response = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ Email: email, Senha: senha })
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                // Salve o token (exemplo localStorage)
+                localStorage.setItem('jwtToken', data.token);
+                // Redirecione para o dashboard ou página principal
+                window.location.href = '/Home/Index';
+            } else {
+                const error = await response.json();
+                const msgEl = document.getElementById('error-message');
+                msgEl.textContent = error.message || 'Erro ao autenticar';
+                msgEl.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
+ 
+
+
+@* @{
+    Layout = null;  // Se você quiser usar layout depois, configure aqui
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Triathlon RP - Login</title>
+    <link rel="stylesheet" href="~/css/styles.css" />
+</head>
+<body>
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>Triathlon RP</h1>
+                <p>Sistema de Gestão de Assessoria</p>
+            </div>
+            <form id="login-form" class="login-form" method="post" asp-controller="Account" asp-action="Login">
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required />
+                </div>
+                <div class="form-group">
+                    <label for="senha">Senha:</label>
+                    <input type="password" id="senha" name="senha" required />
+                </div>
+                <button type="submit" class="btn btn-primary">Entrar</button>
+                <div class="login-links">
+                    <a asp-controller="Account" asp-action="ForgotPassword">Esqueceu sua senha?</a>
+                </div>
+            </form>
+            <div id="login-error" class="error-message" style="display:none;"></div>
+        </div>
+    </div>
+</body>
+</html> *@

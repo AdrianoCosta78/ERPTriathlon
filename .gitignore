@@ -1,0 +1,32 @@
+## Visual Studio ##
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Build ##
+bin/
+obj/
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+## Rider ##
+.idea/
+
+## Logs ##
+*.log
+
+## NuGet ##
+packages/
+*.nupkg
+
+## Publish ##
+publish/
+
+## AppSettings sensíveis ##
+appsettings.json
+appsettings.*.json

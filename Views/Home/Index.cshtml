@@ -1,0 +1,432 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Triathlon RP</title>
+    <link rel="stylesheet" href="~/css/styles.css" asp-append-version="true">
+</head>
+<body>
+    <div id="dashboard-screen" class="screen active">
+        <!-- Header com logout -->
+        <div class="dashboard-header">
+            <h1 id="home-title" style="cursor: pointer;">SOMOS Tri ERP</h1>
+            <div class="header-actions">
+                <span id="user-info">Usuário logado</span>
+                <button id="logout-btn" class="btn btn-secondary btn-sm">Sair</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Seção Home/Dashboard com Cards -->
+            <div id="home-section" class="content-section active">
+                <div class="cards-container">
+                    <div class="card">
+                        <h5 class="card-title">Atletas</h5>
+                        <p class="card-text">Gerencie o cadastro e informações dos atletas do sistema.</p>
+                        <button class="btn btn-primary" data-section="atletas">Acessar</button>
+                    </div>
+                    
+                    <div class="card">
+                        <h5 class="card-title">Treinadores</h5>
+                        <p class="card-text">Gerencie o cadastro e informações dos treinadores.</p>
+                        <button class="btn btn-primary" data-section="treinadores">Acessar</button>
+                    </div>
+                    
+                    <div class="card">
+                        <h5 class="card-title">Modalidades</h5>
+                        <p class="card-text">Controle as modalidades esportivas disponíveis no sistema.</p>
+                        <button class="btn btn-primary" data-section="modalidades">Acessar</button>
+                    </div>
+                    
+                    <div class="card">
+                        <h5 class="card-title">Usuários</h5>
+                        <p class="card-text">Administre os usuários e permissões do sistema.</p>
+                        <button class="btn btn-primary" data-section="usuarios">Acessar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção Atletas -->
+            <div id="atletas-section" class="content-section">
+                <div class="section-header">
+                    <h3>Atletas</h3>
+                    <button id="novo-atleta-btn" class="btn btn-primary btn-sm">Novo Atleta</button>
+                </div>
+                
+                <div class="table-container">
+                    <table id="atletas-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Email</th>
+                                <th>Telefone</th>
+                                <th>Sexo</th>
+                                <th>Modalidades</th>
+                                <th>Treinador</th>
+                                <th>Data Cadastro</th>
+                                <th>Tem Usuário</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Dados serão carregados via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Seção Treinadores -->
+            <div id="treinadores-section" class="content-section">
+                <div class="section-header">
+                    <h3>Treinadores</h3>
+                    <button id="novo-treinador-btn" class="btn btn-primary">Novo Treinador</button>
+                </div>
+                
+                <div class="table-container">
+                    <table id="treinadores-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Email</th>
+                                <th>Telefone</th>
+                                <th>Data Nascimento</th>
+                                <th>Endereço</th>
+                                <th>Bairro</th>
+                                <th>Número</th>
+                                <th>Cidade</th>
+                                <th>Estado</th>
+                                <th>País</th>
+                                <th>Altura</th>
+                                <th>Peso</th>
+                                <th>Especialidade</th>
+                                <th>Data Contratação</th>
+                                <th>Total de Atletas</th>
+                                <th>Tem Usuário</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Dados serão carregados via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="modalidades-section" class="content-section">
+                <div class="section-header">
+                    <h3>Modalidades</h3>
+                </div>
+                <div class="info-box">
+                    <p>Seção de modalidades em desenvolvimento...</p>
+                </div>
+            </div>
+
+            <div id="usuarios-section" class="content-section">
+                <div class="section-header">
+                    <h3>Usuários</h3>
+                </div>
+                <div class="info-box">
+                    <p>Seção de usuários em desenvolvimento...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Atletas -->
+    <div id="atleta-modal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h4 id="atleta-modal-title">Novo Atleta</h4>
+                <span class="close">&times;</span>
+            </div>
+            <form id="atleta-form">
+                <input type="hidden" id="atleta-id" name="atletaId">
+                
+                <div class="form-section">
+                    <h5>Dados Pessoais</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="atleta-nome">Nome *</label>
+                            <input type="text" id="atleta-nome" name="nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="atleta-sobrenome">Sobrenome *</label>
+                            <input type="text" id="atleta-sobrenome" name="sobrenome" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="atleta-email">Email *</label>
+                            <input type="email" id="atleta-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="atleta-telefone">Telefone</label>
+                            <input type="text" id="atleta-telefone" name="telefone">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="atleta-cpf">CPF</label>
+                            <input type="text" id="atleta-cpf" name="cpf" maxlength="14">
+                        </div>
+                        <div class="form-group">
+                            <label for="atleta-nascimento">Data de Nascimento</label>
+                            <input type="date" id="atleta-nascimento" name="dataNascimento">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="atleta-sexo">Sexo</label>
+                            <select id="atleta-sexo" name="sexo">
+                                <option value="">Selecione...</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Feminino">Feminino</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h5>Endereço</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="atleta-endereco-logradouro">Logradouro</label>
+                            <input type="text" id="atleta-endereco-logradouro" name="enderecoLogradouro" placeholder="Rua, Avenida, etc.">
+                        </div>
+                        <div class="form-group">
+                            <label for="atleta-endereco-numero">Número</label>
+                            <input type="text" id="atleta-endereco-numero" name="enderecoNumero" placeholder="123">
+                        </div>
+                        <div class="form-group">
+                            <label for="atleta-endereco-bairro">Bairro</label>
+                            <input type="text" id="atleta-endereco-bairro" name="enderecoBairro" placeholder="Centro">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="atleta-endereco-complemento">Complemento</label>
+                            <input type="text" id="atleta-endereco-complemento" name="enderecoComplemento" placeholder="Apto, Casa, etc.">
+                        </div>
+                        <div class="form-group">
+                            <label for="atleta-endereco-cidade">Cidade</label>
+                            <input type="text" id="atleta-endereco-cidade" name="enderecoCidade">
+                        </div>
+                        <div class="form-group">
+                            <label for="atleta-endereco-estado">Estado</label>
+                            <input type="text" id="atleta-endereco-estado" name="enderecoEstado" maxlength="2" placeholder="SP">
+                        </div>
+                        <div class="form-group">
+                            <label for="atleta-endereco-pais">País</label>
+                            <input type="text" id="atleta-endereco-pais" name="enderecoPais" value="Brasil">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h5>Dados Físicos</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="atleta-altura">Altura (metros)</label>
+                            <input type="number" id="atleta-altura" name="altura" step="0.01" min="0" max="3" placeholder="1.75">
+                        </div>
+                        <div class="form-group">
+                            <label for="atleta-peso">Peso (kg)</label>
+                            <input type="number" id="atleta-peso" name="peso" step="0.1" min="0" max="300" placeholder="70.5">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h5>Deficiência</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="atleta-deficiencia">Possui Deficiência?</label>
+                            <select id="atleta-deficiencia" name="deficiencia">
+                                <option value="">Selecione...</option>
+                                <option value="Não">Não</option>
+                                <option value="Sim">Sim</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="atleta-tipo-deficiencia-group" style="display: none;">
+                            <label for="atleta-tipo-deficiencia">Tipo de Deficiência</label>
+                            <input type="text" id="atleta-tipo-deficiencia" name="tipoDeficiencia" placeholder="Ex: Visual, Auditiva, Física, etc.">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h5>Observações</h5>
+                    <div class="form-row">
+                        <div class="form-group" style="width: 100%;">
+                            <label for="atleta-observacao">Observações</label>
+                            <textarea id="atleta-observacao" name="observacao" rows="4" placeholder="Informações adicionais sobre o atleta..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h5>Treinador e Modalidades</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="atleta-treinador">Treinador Principal</label>
+                            <select id="atleta-treinador" name="treinadorPrincipalID">
+                                <option value="">Selecione um treinador...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Modalidades</label>
+                            <div id="atleta-modalidades" class="checkbox-group">
+                                <!-- Será preenchido via JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancel-atleta" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+            <div id="atleta-modal-error" class="error-message" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- Modal para Treinadores -->
+    <div id="treinador-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="treinador-modal-title">Novo Treinador</h4>
+                <span class="close">&times;</span>
+            </div>
+            <form id="treinador-form">
+                <input type="hidden" id="treinador-id" name="treinadorId">
+                
+                <div class="form-section">
+                    <h5>Dados Pessoais</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="treinador-nome">Nome *</label>
+                            <input type="text" id="treinador-nome" name="nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="treinador-sobrenome">Sobrenome *</label>
+                            <input type="text" id="treinador-sobrenome" name="sobrenome" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="treinador-email">Email *</label>
+                            <input type="email" id="treinador-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="treinador-telefone">Telefone</label>
+                            <input type="text" id="treinador-telefone" name="telefone">
+                        </div>
+                        <div class="form-group">
+                            <label for="treinador-nascimento">Data de Nascimento</label>
+                            <input type="date" id="treinador-nascimento" name="dataNascimento">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h5>Endereço</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="treinador-endereco-logradouro">Logradouro</label>
+                            <input type="text" id="treinador-endereco-logradouro" name="enderecoLogradouro" placeholder="Rua, Avenida, etc.">
+                        </div>
+                        <div class="form-group">
+                            <label for="treinador-endereco-numero">Número</label>
+                            <input type="text" id="treinador-endereco-numero" name="enderecoNumero">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="treinador-endereco-bairro">Bairro</label>
+                            <input type="text" id="treinador-endereco-bairro" name="enderecoBairro">
+                        </div>
+                        <div class="form-group">
+                            <label for="treinador-endereco-cidade">Cidade</label>
+                            <input type="text" id="treinador-endereco-cidade" name="enderecoCidade">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="treinador-endereco-estado">Estado</label>
+                            <input type="text" id="treinador-endereco-estado" name="enderecoEstado" maxlength="2" placeholder="SP">
+                        </div>
+                        <div class="form-group">
+                            <label for="treinador-endereco-pais">País</label>
+                            <input type="text" id="treinador-endereco-pais" name="enderecoPais" value="Brasil">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h5>Dados Físicos e Especialidade</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="treinador-altura">Altura (m)</label>
+                            <input type="number" id="treinador-altura" name="altura" step="0.01" min="0" max="3" placeholder="1.75">
+                        </div>
+                        <div class="form-group">
+                            <label for="treinador-peso">Peso (kg)</label>
+                            <input type="number" id="treinador-peso" name="peso" step="0.1" min="0" max="300" placeholder="70.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="treinador-especialidade">Especialidade *</label>
+                            <select id="treinador-especialidade" name="especialidade" required>
+                                <option value="">Selecione...</option>
+                                <option value="Ciclismo">Ciclismo</option>
+                                <option value="Corrida">Corrida</option>
+                                <option value="Triathlon">Triathlon</option>
+                                <option value="Duathon">Duathon</option>
+                                <option value="Natação">Natação</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancel-treinador" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+            <div id="treinador-modal-error" class="error-message" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script src="~/js/script.js" asp-append-version="true"></script>
+    <script>
+        // Verificar autenticação ao carregar a página
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedToken = localStorage.getItem('authToken');
+            const savedUser = localStorage.getItem('currentUser');
+            
+            if (!savedToken || !savedUser) {
+                // Se não tiver token, redireciona para login
+                window.location.href = '/auth/login';
+                return;
+            }
+            
+            // Atualizar informações do usuário
+            try {
+                const user = JSON.parse(savedUser);
+                const userInfo = document.getElementById('user-info');
+                if (userInfo && user) {
+                    userInfo.textContent = `${user.email} (${user.tipoUsuario})`;
+                }
+            } catch (e) {
+                console.error('Erro ao carregar dados do usuário:', e);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Triathlon RP - Cadastro de Atleta</title>
+    <link rel="stylesheet" href="~/css/styles.css" />
+</head>
+<body>
+    <div id="cadastro-atleta-screen" class="screen active">
+        <div class="form-container">
+            <h1>Cadastro de Atleta</h1>
+            <form id="atleta-form" method="post" asp-controller="Atleta" asp-action="CreateOrEdit">
+                <input type="hidden" id="atleta-id" name="AtletaId" />
+                <!-- Dados Pessoais -->
+                <fieldset>
+                    <legend>Dados Pessoais</legend>
+                    <label for="atleta-nome">Nome:</label>
+                    <input type="text" id="atleta-nome" name="Nome" required />
+                    
+                    <label for="atleta-sobrenome">Sobrenome:</label>
+                    <input type="text" id="atleta-sobrenome" name="Sobrenome" required />
+                    
+                    <label for="atleta-email">Email:</label>
+                    <input type="email" id="atleta-email" name="Email" required />
+                    
+                    <label for="atleta-telefone">Telefone:</label>
+                    <input type="tel" id="atleta-telefone" name="Telefone" />
+                    
+                    <label for="atleta-cpf">CPF:</label>
+                    <input type="text" id="atleta-cpf" name="Cpf" maxlength="14" />
+                    
+                    <label for="atleta-nascimento">Data de Nascimento:</label>
+                    <input type="date" id="atleta-nascimento" name="DataNascimento" />
+                    
+                    <label for="atleta-sexo">Sexo:</label>
+                    <select id="atleta-sexo" name="Sexo">
+                        <option value="">Selecione...</option>
+                        <option value="Masculino">Masculino</option>
+                        <option value="Feminino">Feminino</option>
+                    </select>
+                </fieldset>
+
+                <!-- Endereço -->
+                <fieldset>
+                    <legend>Endereço</legend>
+                    <label for="atleta-endereco-logradouro">Endereço:</label>
+                    <input type="text" id="atleta-endereco-logradouro" name="EnderecoLogradouro" placeholder="Rua, Avenida, etc." />
+                    
+                    <label for="atleta-endereco-complemento">Complemento:</label>
+                    <input type="text" id="atleta-endereco-complemento" name="EnderecoComplemento" placeholder="Apto, Casa, etc." />
+                    
+                    <label for="atleta-endereco-cidade">Cidade:</label>
+                    <input type="text" id="atleta-endereco-cidade" name="EnderecoCidade" />
+                    
+                    <label for="atleta-endereco-estado">Estado:</label>
+                    <input type="text" id="atleta-endereco-estado" name="EnderecoEstado" maxlength="2" placeholder="SP" />
+                    
+                    <label for="atleta-endereco-pais">País:</label>
+                    <input type="text" id="atleta-endereco-pais" name="EnderecoPais" value="Brasil" />
+                </fieldset>
+
+                <!-- Dados Físicos -->
+                <fieldset>
+                    <legend>Dados Físicos</legend>
+                    <label for="atleta-altura">Altura (m):</label>
+                    <input type="number" id="atleta-altura" name="Altura" step="0.01" min="0" max="3" placeholder="1.75" />
+                    
+                    <label for="atleta-peso">Peso (kg):</label>
+                    <input type="number" id="atleta-peso" name="Peso" step="0.1" min="0" max="300" placeholder="70.5" />
+                </fieldset>
+
+                <!-- Modalidades e Treinador -->
+                <fieldset>
+                    <legend>Modalidades e Treinador</legend>
+                    <!-- Modalidades como checkboxes ou dropdown -->
+                    <label for="atleta-modalidades">Modalidades:</label>
+                    <div id="atleta-modalidades" class="checkbox-group">
+                        <!-- Carregue via JS ou server side -->
+                    </div>
+                    
+                    <label for="atleta-treinador">Treinador Principal:</label>
+                    <select id="atleta-treinador" name="TreinadorPrincipalId">
+                        <option value="">Selecione um treinador...</option>
+                        <!-- Carregue treinadores via JS ou server side -->
+                    </select>
+                </fieldset>
+
+                <button type="submit" class="btn btn-primary">Salvar</button>
+                <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+             
+
